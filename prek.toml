@@ -45,14 +45,6 @@ pass_filenames = true
 id = "arbitre"
 name = "arbitre"
 language = "system"
-entry = "arbitre"
+entry = "arbitre --strict-exit"
 files = "^.github/.*\\.ya?ml$"
-pass_filenames = false
-
-[[repos.hooks]]
-id = "zizmor"
-name = "zizmor"
-language = "system"
-entry = "zizmor --offline .github"
-files = "^.github/"
 pass_filenames = false

@@ -112,8 +112,6 @@ jobs:
       - run: just check-value-kinds
 
   arbitre:
-    # The `main` ruleset requires a check with this name.
-    name: actionlint
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -121,18 +119,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: jdx/arbitre@89e2bcc95c89e7d4509061a19636c436f808a726 # v3.0.0
-
-  zizmor:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: false
-      # Findings fail the job instead of going to code scanning, which needs `security-events: write`.
-      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
-        with:
-          advanced-security: false
+          online: "true"
+          # Some online findings, such as an archived action, are only warnings.
+          strict-exit: "true"
 
   build-zed:
     runs-on: ubuntu-latest

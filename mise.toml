@@ -5,9 +5,7 @@ prek = "latest"
 tombi = "latest"
 just = "latest"
 "cargo:cargo-edit" = "latest"
-pinact = "latest"
 arbitre = "latest"
-zizmor = "latest"
 shellcheck = "latest"
 
 [hooks]
