@@ -7,13 +7,13 @@
     "format:check": "oxfmt --check"
   },
   "devDependencies": {
-    "@types/node": "^25.5.2",
-    "bumpp": "^11.0.1",
-    "knip": "^6.4.1",
-    "oxfmt": "^0.44.0",
-    "oxlint": "^1.59.0",
-    "oxlint-tsgolint": "^0.20.0",
-    "typescript": "^6.0.2"
+    "@types/node": "^26.6.12",
+    "bumpp": "^12.3.0",
+    "knip": "^6.56.2",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "typescript": "^7.1.2"
   },
-  "packageManager": "pnpm@12.5.1"
+  "packageManager": "pnpm@12.30.1"
 }
