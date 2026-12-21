@@ -23,6 +23,7 @@ jobs:
   verify:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       pull-requests: read
@@ -57,6 +58,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.tag.outputs.tag }}
         run: |
+          set -o pipefail
           number=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" |
             jq -r --arg tag "$TAG" 'first(.[] | select(
               .merged_at != null
@@ -113,6 +115,7 @@ jobs:
             binary: cvk.exe
 
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -148,6 +151,7 @@ jobs:
   tag:
     needs: [verify, build]
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment: release
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -158,6 +162,7 @@ jobs:
       # `release` environment's key. The agent holding it ends with this step, and the key never hits disk.
       - name: Create tag
         run: |
+          set -o pipefail
           eval "$(ssh-agent -s)" > /dev/null
           trap 'ssh-agent -k > /dev/null' EXIT
           ssh-add -q - <<< "$RELEASE_TAG_KEY"
@@ -171,6 +176,7 @@ jobs:
   publish:
     needs: tag
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     # npm and crates.io trust only this environment, so only `main` can publish.
     environment: release
     permissions:
@@ -231,6 +237,7 @@ jobs:
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
         run: |
+          set -o pipefail
           version=$(cargo metadata --format-version 1 --no-deps | jq -r '.packages[] | select(.name=="css-var-kit") | .version')
           if curl -sf "https://crates.io/api/v1/crates/css-var-kit/$version" \
             -H "User-Agent: css-var-kit-releaser" | jq -e '.version.num' &>/dev/null 2>&1; then
@@ -242,6 +249,7 @@ jobs:
   publish-vscode:
     needs: tag
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       matrix:
         include:
@@ -307,6 +315,7 @@ jobs:
   github-release:
     needs: [verify, publish-vscode]
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
       pull-requests: read

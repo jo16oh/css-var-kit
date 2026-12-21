@@ -18,6 +18,7 @@ jobs:
   tag:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment: release
     permissions:
       contents: read
@@ -31,6 +32,7 @@ jobs:
         id: tag
         working-directory: crates/zed-extension
         run: |
+          set -o pipefail
           crate_version=$(cargo metadata --format-version 1 --no-deps | jq -r '.packages[0].version')
           extension_version=$(sed -n 's/^version = "\(.*\)"/\1/p' extension.toml)
           [ "$crate_version" = "$extension_version" ] ||
@@ -67,6 +69,7 @@ jobs:
       - name: Create tag
         if: steps.tag.outputs.due == 'true'
         run: |
+          set -o pipefail
           eval "$(ssh-agent -s)" > /dev/null
           trap 'ssh-agent -k > /dev/null' EXIT
           ssh-add -q - <<< "$RELEASE_TAG_KEY"
