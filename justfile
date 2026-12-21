@@ -73,6 +73,13 @@ sync-optional-deps:
 
 gen-value-kinds: gen-value-kind-set gen-value-kind-doc gen-value-kind-schema
 
+# Fails when the generated value kind files differ from what the generator produces now.
+check-value-kinds: gen-value-kinds
+    git diff --exit-code -- crates/css-var-kit/generated docs/VALUE_KINDS.md packages/css-var-kit/value-kinds.schema.json
+
+test-value-kind-generator:
+    @node --test 'scripts/gen-value-kind-set/*.test.ts'
+
 gen-value-kind-set:
     @pnpm node scripts/gen-value-kind-set/main.ts crates/css-var-kit/generated/value_kind_set.rs
     @rustfmt crates/css-var-kit/generated/value_kind_set.rs

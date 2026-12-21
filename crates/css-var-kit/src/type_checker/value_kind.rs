@@ -661,6 +661,36 @@ mod tests {
         }
     }
 
+    #[test]
+    fn keyword_that_needs_another_component_is_unknown() {
+        // `[ first | last ]? && baseline` and `[ shorter | longer | … ] hue`
+        assert!(matches!(kind_of("first"), ValueKind::Unknown(_)));
+        assert!(matches!(kind_of("shorter"), ValueKind::Unknown(_)));
+        assert_single("baseline", ValueKindSet::ALIGNMENT);
+    }
+
+    #[test]
+    fn auto_is_consistent_with_other_bg_size_keywords() {
+        assert!(kind_of("auto").is_consistent_with(&kind_of("cover")));
+        assert!(kind_of("auto").is_consistent_with(&kind_of("contain")));
+    }
+
+    #[test]
+    fn start_is_not_a_position() {
+        // `<position>` accepts it only in a pair: `[ start | center | end ]{2}`
+        let kinds = lookup_keyword_kinds("start").unwrap();
+        assert!(kinds.intersects(ValueKindSet::ALIGNMENT));
+        assert!(!kinds.intersects(ValueKindSet::POSITION));
+    }
+
+    #[test]
+    fn keyword_outside_property_values_is_unknown() {
+        // A pseudo-element, a font format and a `@page` size
+        assert!(matches!(kind_of("after"), ValueKind::Unknown(_)));
+        assert!(matches!(kind_of("woff2"), ValueKind::Unknown(_)));
+        assert!(matches!(kind_of("a4"), ValueKind::Unknown(_)));
+    }
+
     // ── calc() / math functions ──
 
     #[test]

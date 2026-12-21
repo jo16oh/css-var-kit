@@ -6,118 +6,95 @@ bitflags::bitflags! {
     pub struct ValueKindSet: u128 {
         const ABSOLUTE_SIZE = 1 << 0;
         const ALIGNMENT = 1 << 1;
-        const AN_PLUS_B = 1 << 2;
-        const ANCHOR_SIDE = 1 << 3;
-        const ANCHOR_SIZE = 1 << 4;
-        const ANGLE = 1 << 5;
-        const ANIMATEABLE_FEATURE = 1 << 6;
-        const ANIMATION_COMPOSITION = 1 << 7;
-        const ANIMATION_DIRECTION = 1 << 8;
-        const ANIMATION_FILL_MODE = 1 << 9;
-        const ANIMATION_PLAY_STATE = 1 << 10;
-        const ANIMATION_TIMELINE = 1 << 11;
-        const ARC_SIZE = 1 << 12;
-        const ARC_SWEEP = 1 << 13;
-        const ATTACHMENT = 1 << 14;
-        const ATTR_MATCHER = 1 << 15;
-        const ATTR_MODIFIER = 1 << 16;
-        const ATTR_TYPE = 1 << 17;
-        const AUTOSPACE = 1 << 18;
-        const AXIS = 1 << 19;
-        const BASELINE_METRIC = 1 << 20;
-        const BASIC_SHAPE = 1 << 21;
-        const BG_CLIP = 1 << 22;
-        const BG_SIZE = 1 << 23;
-        const BLEND_MODE = 1 << 24;
-        const BOX = 1 << 25;
-        const CALC_KEYWORD = 1 << 26;
-        const COLOR = 1 << 27;
-        const COLOR_FONT_TECH = 1 << 28;
-        const COLOR_SPACE = 1 << 29;
-        const COMBINATOR = 1 << 30;
-        const COMPAT_AUTO = 1 << 31;
-        const COMPAT_SPECIAL = 1 << 32;
-        const COMPOSITE_MODE = 1 << 33;
-        const COMPOSITING_OPERATOR = 1 << 34;
-        const CONTENT_LEVEL = 1 << 35;
-        const CONTEXTUAL_ALT_VALUES = 1 << 36;
-        const CORNER_SHAPE = 1 << 37;
-        const CURSOR_PREDEFINED = 1 << 38;
-        const CUSTOM_IDENT = 1 << 39;
-        const DECIBEL = 1 << 40;
-        const DISPLAY = 1 << 41;
-        const EASING_FUNCTION = 1 << 42;
-        const EAST_ASIAN_VARIANT_VALUES = 1 << 43;
-        const EAST_ASIAN_WIDTH_VALUES = 1 << 44;
-        const EVENT_TRIGGER_EVENT = 1 << 45;
-        const FILTER = 1 << 46;
-        const FLEX = 1 << 47;
-        const FONT_FEATURES_TECH = 1 << 48;
-        const FONT_FORMAT = 1 << 49;
-        const FONT_TECH = 1 << 50;
-        const FONT_VARIANT_CSS2 = 1 << 51;
-        const FONT_WEIGHT_ABSOLUTE = 1 << 52;
-        const FONT_WIDTH_CSS3 = 1 << 53;
-        const FREQUENCY = 1 << 54;
-        const GENERIC_FAMILY = 1 << 55;
-        const GRID_TRACK = 1 << 56;
-        const HUE_INTERPOLATION_METHOD = 1 << 57;
-        const IMAGE = 1 << 58;
-        const IMAGE_TAGS = 1 << 59;
-        const INIT_DESCRIPTOR_NAME = 1 << 60;
-        const INTEGER = 1 << 61;
-        const ISOLATION_MODE = 1 << 62;
-        const KEYFRAME_SELECTOR = 1 << 63;
-        const LEADER_TYPE = 1 << 64;
-        const LEGACY_PSEUDO_ELEMENT_SELECTOR = 1 << 65;
-        const LENGTH = 1 << 66;
-        const LIGATURE_VALUES = 1 << 67;
-        const LINE_STYLE = 1 << 68;
-        const LINE_WIDTH = 1 << 69;
-        const MASKING_MODE = 1 << 70;
-        const NAVIGATION_LOCATION_KEYWORD = 1 << 71;
-        const NAVIGATION_TYPE_KEYWORD = 1 << 72;
-        const NUMBER = 1 << 73;
-        const NUMERIC_FIGURE_VALUES = 1 << 74;
-        const NUMERIC_FRACTION_VALUES = 1 << 75;
-        const NUMERIC_SPACING_VALUES = 1 << 76;
-        const PAGE_SIZE = 1 << 77;
-        const PERCENTAGE = 1 << 78;
-        const POSITION = 1 << 79;
-        const POSITION_AREA = 1 << 80;
-        const PSEUDO_PAGE = 1 << 81;
-        const QUOTE = 1 << 82;
-        const RADIAL_EXTENT = 1 << 83;
-        const RADIAL_SHAPE = 1 << 84;
-        const REFERRER_POLICY_MODIFIER = 1 << 85;
-        const RELATIVE_SIZE = 1 << 86;
-        const REPEAT_STYLE = 1 << 87;
-        const REQUEST_MODIFIER = 1 << 88;
-        const RESOLUTION = 1 << 89;
-        const ROUNDING_STRATEGY = 1 << 90;
-        const SCROLL_BUTTON_DIRECTION = 1 << 91;
-        const SEMITONES = 1 << 92;
-        const SHAPE_COMMAND_POSITION = 1 << 93;
-        const SNAP = 1 << 94;
-        const SOURCE = 1 << 95;
-        const SPACING_TRIM = 1 << 96;
-        const STEP_POSITION = 1 << 97;
-        const STRING = 1 << 98;
-        const SYMBOLS_TYPE = 1 << 99;
-        const SYNTAX_TYPE_NAME = 1 << 100;
-        const SYSTEM_FAMILY_NAME = 1 << 101;
-        const TEXT_EDGE = 1 << 102;
-        const TIME = 1 << 103;
-        const TRACK_BREADTH = 1 << 104;
-        const TRANSFORM_FUNCTION = 1 << 105;
-        const TRANSFORM_LIST = 1 << 106;
-        const TRANSITION_BEHAVIOR = 1 << 107;
-        const TRY_SIZE = 1 << 108;
-        const TRY_TACTIC = 1 << 109;
-        const URL = 1 << 110;
-        const WCAG2 = 1 << 111;
+        const ANCHOR_SIDE = 1 << 2;
+        const ANCHOR_SIZE = 1 << 3;
+        const ANGLE = 1 << 4;
+        const ANIMATEABLE_FEATURE = 1 << 5;
+        const ANIMATION_COMPOSITION = 1 << 6;
+        const ANIMATION_DIRECTION = 1 << 7;
+        const ANIMATION_FILL_MODE = 1 << 8;
+        const ANIMATION_PLAY_STATE = 1 << 9;
+        const ANIMATION_TIMELINE = 1 << 10;
+        const ARC_SIZE = 1 << 11;
+        const ARC_SWEEP = 1 << 12;
+        const ATTACHMENT = 1 << 13;
+        const AUTOSPACE = 1 << 14;
+        const AXIS = 1 << 15;
+        const BASELINE_METRIC = 1 << 16;
+        const BASIC_SHAPE = 1 << 17;
+        const BG_CLIP = 1 << 18;
+        const BG_SIZE = 1 << 19;
+        const BLEND_MODE = 1 << 20;
+        const BOX = 1 << 21;
+        const CALC_KEYWORD = 1 << 22;
+        const COLOR = 1 << 23;
+        const COLOR_SPACE = 1 << 24;
+        const COMPAT_AUTO = 1 << 25;
+        const COMPAT_SPECIAL = 1 << 26;
+        const COMPOSITING_OPERATOR = 1 << 27;
+        const CONTENT_LEVEL = 1 << 28;
+        const CONTEXTUAL_ALT_VALUES = 1 << 29;
+        const CORNER_SHAPE = 1 << 30;
+        const CURSOR_PREDEFINED = 1 << 31;
+        const CUSTOM_IDENT = 1 << 32;
+        const DECIBEL = 1 << 33;
+        const DISPLAY = 1 << 34;
+        const EASING_FUNCTION = 1 << 35;
+        const EAST_ASIAN_VARIANT_VALUES = 1 << 36;
+        const EAST_ASIAN_WIDTH_VALUES = 1 << 37;
+        const EVENT_TRIGGER_EVENT = 1 << 38;
+        const FILTER = 1 << 39;
+        const FLEX = 1 << 40;
+        const FONT_VARIANT_CSS2 = 1 << 41;
+        const FONT_WEIGHT_ABSOLUTE = 1 << 42;
+        const FONT_WIDTH_CSS3 = 1 << 43;
+        const FREQUENCY = 1 << 44;
+        const GENERIC_FAMILY = 1 << 45;
+        const GRID_TRACK = 1 << 46;
+        const IMAGE = 1 << 47;
+        const IMAGE_TAGS = 1 << 48;
+        const INTEGER = 1 << 49;
+        const ISOLATION_MODE = 1 << 50;
+        const LEADER_TYPE = 1 << 51;
+        const LENGTH = 1 << 52;
+        const LIGATURE_VALUES = 1 << 53;
+        const LINE_STYLE = 1 << 54;
+        const LINE_WIDTH = 1 << 55;
+        const MASKING_MODE = 1 << 56;
+        const NUMBER = 1 << 57;
+        const NUMERIC_FIGURE_VALUES = 1 << 58;
+        const NUMERIC_FRACTION_VALUES = 1 << 59;
+        const NUMERIC_SPACING_VALUES = 1 << 60;
+        const PERCENTAGE = 1 << 61;
+        const POSITION = 1 << 62;
+        const POSITION_AREA = 1 << 63;
+        const QUOTE = 1 << 64;
+        const RADIAL_EXTENT = 1 << 65;
+        const RADIAL_SHAPE = 1 << 66;
+        const RELATIVE_SIZE = 1 << 67;
+        const REPEAT_STYLE = 1 << 68;
+        const REQUEST_MODIFIER = 1 << 69;
+        const RESOLUTION = 1 << 70;
+        const ROUNDING_STRATEGY = 1 << 71;
+        const SEMITONES = 1 << 72;
+        const SNAP = 1 << 73;
+        const SOURCE = 1 << 74;
+        const SPACING_TRIM = 1 << 75;
+        const STEP_POSITION = 1 << 76;
+        const STRING = 1 << 77;
+        const SYMBOLS_TYPE = 1 << 78;
+        const SYSTEM_FAMILY_NAME = 1 << 79;
+        const TEXT_EDGE = 1 << 80;
+        const TIME = 1 << 81;
+        const TRACK_BREADTH = 1 << 82;
+        const TRANSFORM_FUNCTION = 1 << 83;
+        const TRANSFORM_LIST = 1 << 84;
+        const TRANSITION_BEHAVIOR = 1 << 85;
+        const TRY_SIZE = 1 << 86;
+        const TRY_TACTIC = 1 << 87;
+        const URL = 1 << 88;
 
-        // Composite alias: LengthPercentage = Length | Percentage
+        // Composite kinds: unions of the kinds above
         const LENGTH_PERCENTAGE = ValueKindSet::LENGTH.bits() | ValueKindSet::PERCENTAGE.bits();
     }
 }
@@ -125,7 +102,6 @@ bitflags::bitflags! {
 const KIND_NAMES: &[(ValueKindSet, &str)] = &[
     (ValueKindSet::ABSOLUTE_SIZE, "absolute-size"),
     (ValueKindSet::ALIGNMENT, "alignment"),
-    (ValueKindSet::AN_PLUS_B, "an+b"),
     (ValueKindSet::ANCHOR_SIDE, "anchor-side"),
     (ValueKindSet::ANCHOR_SIZE, "anchor-size"),
     (ValueKindSet::ANGLE, "angle"),
@@ -138,9 +114,6 @@ const KIND_NAMES: &[(ValueKindSet, &str)] = &[
     (ValueKindSet::ARC_SIZE, "arc-size"),
     (ValueKindSet::ARC_SWEEP, "arc-sweep"),
     (ValueKindSet::ATTACHMENT, "attachment"),
-    (ValueKindSet::ATTR_MATCHER, "attr-matcher"),
-    (ValueKindSet::ATTR_MODIFIER, "attr-modifier"),
-    (ValueKindSet::ATTR_TYPE, "attr-type"),
     (ValueKindSet::AUTOSPACE, "autospace"),
     (ValueKindSet::AXIS, "axis"),
     (ValueKindSet::BASELINE_METRIC, "baseline-metric"),
@@ -151,12 +124,9 @@ const KIND_NAMES: &[(ValueKindSet, &str)] = &[
     (ValueKindSet::BOX, "box"),
     (ValueKindSet::CALC_KEYWORD, "calc-keyword"),
     (ValueKindSet::COLOR, "color"),
-    (ValueKindSet::COLOR_FONT_TECH, "color-font-tech"),
     (ValueKindSet::COLOR_SPACE, "color-space"),
-    (ValueKindSet::COMBINATOR, "combinator"),
     (ValueKindSet::COMPAT_AUTO, "compat-auto"),
     (ValueKindSet::COMPAT_SPECIAL, "compat-special"),
-    (ValueKindSet::COMPOSITE_MODE, "composite-mode"),
     (ValueKindSet::COMPOSITING_OPERATOR, "compositing-operator"),
     (ValueKindSet::CONTENT_LEVEL, "content-level"),
     (ValueKindSet::CONTEXTUAL_ALT_VALUES, "contextual-alt-values"),
@@ -177,43 +147,22 @@ const KIND_NAMES: &[(ValueKindSet, &str)] = &[
     (ValueKindSet::EVENT_TRIGGER_EVENT, "event-trigger-event"),
     (ValueKindSet::FILTER, "filter"),
     (ValueKindSet::FLEX, "flex"),
-    (ValueKindSet::FONT_FEATURES_TECH, "font-features-tech"),
-    (ValueKindSet::FONT_FORMAT, "font-format"),
-    (ValueKindSet::FONT_TECH, "font-tech"),
     (ValueKindSet::FONT_VARIANT_CSS2, "font-variant-css2"),
     (ValueKindSet::FONT_WEIGHT_ABSOLUTE, "font-weight-absolute"),
     (ValueKindSet::FONT_WIDTH_CSS3, "font-width-css3"),
     (ValueKindSet::FREQUENCY, "frequency"),
     (ValueKindSet::GENERIC_FAMILY, "generic-family"),
     (ValueKindSet::GRID_TRACK, "grid-track"),
-    (
-        ValueKindSet::HUE_INTERPOLATION_METHOD,
-        "hue-interpolation-method",
-    ),
     (ValueKindSet::IMAGE, "image"),
     (ValueKindSet::IMAGE_TAGS, "image-tags"),
-    (ValueKindSet::INIT_DESCRIPTOR_NAME, "init-descriptor-name"),
     (ValueKindSet::INTEGER, "integer"),
     (ValueKindSet::ISOLATION_MODE, "isolation-mode"),
-    (ValueKindSet::KEYFRAME_SELECTOR, "keyframe-selector"),
     (ValueKindSet::LEADER_TYPE, "leader-type"),
-    (
-        ValueKindSet::LEGACY_PSEUDO_ELEMENT_SELECTOR,
-        "legacy-pseudo-element-selector",
-    ),
     (ValueKindSet::LENGTH, "length"),
     (ValueKindSet::LIGATURE_VALUES, "ligature-values"),
     (ValueKindSet::LINE_STYLE, "line-style"),
     (ValueKindSet::LINE_WIDTH, "line-width"),
     (ValueKindSet::MASKING_MODE, "masking-mode"),
-    (
-        ValueKindSet::NAVIGATION_LOCATION_KEYWORD,
-        "navigation-location-keyword",
-    ),
-    (
-        ValueKindSet::NAVIGATION_TYPE_KEYWORD,
-        "navigation-type-keyword",
-    ),
     (ValueKindSet::NUMBER, "number"),
     (ValueKindSet::NUMERIC_FIGURE_VALUES, "numeric-figure-values"),
     (
@@ -224,39 +173,24 @@ const KIND_NAMES: &[(ValueKindSet, &str)] = &[
         ValueKindSet::NUMERIC_SPACING_VALUES,
         "numeric-spacing-values",
     ),
-    (ValueKindSet::PAGE_SIZE, "page-size"),
     (ValueKindSet::PERCENTAGE, "percentage"),
     (ValueKindSet::POSITION, "position"),
     (ValueKindSet::POSITION_AREA, "position-area"),
-    (ValueKindSet::PSEUDO_PAGE, "pseudo-page"),
     (ValueKindSet::QUOTE, "quote"),
     (ValueKindSet::RADIAL_EXTENT, "radial-extent"),
     (ValueKindSet::RADIAL_SHAPE, "radial-shape"),
-    (
-        ValueKindSet::REFERRER_POLICY_MODIFIER,
-        "referrer-policy-modifier",
-    ),
     (ValueKindSet::RELATIVE_SIZE, "relative-size"),
     (ValueKindSet::REPEAT_STYLE, "repeat-style"),
     (ValueKindSet::REQUEST_MODIFIER, "request-modifier"),
     (ValueKindSet::RESOLUTION, "resolution"),
     (ValueKindSet::ROUNDING_STRATEGY, "rounding-strategy"),
-    (
-        ValueKindSet::SCROLL_BUTTON_DIRECTION,
-        "scroll-button-direction",
-    ),
     (ValueKindSet::SEMITONES, "semitones"),
-    (
-        ValueKindSet::SHAPE_COMMAND_POSITION,
-        "shape-command-position",
-    ),
     (ValueKindSet::SNAP, "snap"),
     (ValueKindSet::SOURCE, "source"),
     (ValueKindSet::SPACING_TRIM, "spacing-trim"),
     (ValueKindSet::STEP_POSITION, "step-position"),
     (ValueKindSet::STRING, "string"),
     (ValueKindSet::SYMBOLS_TYPE, "symbols-type"),
-    (ValueKindSet::SYNTAX_TYPE_NAME, "syntax-type-name"),
     (ValueKindSet::SYSTEM_FAMILY_NAME, "system-family-name"),
     (ValueKindSet::TEXT_EDGE, "text-edge"),
     (ValueKindSet::TIME, "time"),
@@ -267,7 +201,6 @@ const KIND_NAMES: &[(ValueKindSet, &str)] = &[
     (ValueKindSet::TRY_SIZE, "try-size"),
     (ValueKindSet::TRY_TACTIC, "try-tactic"),
     (ValueKindSet::URL, "url"),
-    (ValueKindSet::WCAG2, "wcag2"),
 ];
 
 impl ValueKindSet {
@@ -296,7 +229,6 @@ pub fn from_syntax_component_kind(
         SyntaxComponentKind::Resolution => ValueKindSet::RESOLUTION,
         SyntaxComponentKind::TransformFunction => ValueKindSet::TRANSFORM_FUNCTION,
         SyntaxComponentKind::TransformList => ValueKindSet::TRANSFORM_LIST,
-        // LengthPercentage maps to the composite LENGTH | PERCENTAGE
         SyntaxComponentKind::LengthPercentage => ValueKindSet::LENGTH_PERCENTAGE,
         _ => ValueKindSet::empty(),
     }
@@ -306,7 +238,6 @@ pub fn lookup_kind_by_name(name: &str) -> Option<ValueKindSet> {
     match &*name.to_ascii_lowercase() {
         "absolute-size" => Some(ValueKindSet::ABSOLUTE_SIZE),
         "alignment" => Some(ValueKindSet::ALIGNMENT),
-        "an+b" => Some(ValueKindSet::AN_PLUS_B),
         "anchor-side" => Some(ValueKindSet::ANCHOR_SIDE),
         "anchor-size" => Some(ValueKindSet::ANCHOR_SIZE),
         "angle" => Some(ValueKindSet::ANGLE),
@@ -319,9 +250,6 @@ pub fn lookup_kind_by_name(name: &str) -> Option<ValueKindSet> {
         "arc-size" => Some(ValueKindSet::ARC_SIZE),
         "arc-sweep" => Some(ValueKindSet::ARC_SWEEP),
         "attachment" => Some(ValueKindSet::ATTACHMENT),
-        "attr-matcher" => Some(ValueKindSet::ATTR_MATCHER),
-        "attr-modifier" => Some(ValueKindSet::ATTR_MODIFIER),
-        "attr-type" => Some(ValueKindSet::ATTR_TYPE),
         "autospace" => Some(ValueKindSet::AUTOSPACE),
         "axis" => Some(ValueKindSet::AXIS),
         "baseline-metric" => Some(ValueKindSet::BASELINE_METRIC),
@@ -332,12 +260,9 @@ pub fn lookup_kind_by_name(name: &str) -> Option<ValueKindSet> {
         "box" => Some(ValueKindSet::BOX),
         "calc-keyword" => Some(ValueKindSet::CALC_KEYWORD),
         "color" => Some(ValueKindSet::COLOR),
-        "color-font-tech" => Some(ValueKindSet::COLOR_FONT_TECH),
         "color-space" => Some(ValueKindSet::COLOR_SPACE),
-        "combinator" => Some(ValueKindSet::COMBINATOR),
         "compat-auto" => Some(ValueKindSet::COMPAT_AUTO),
         "compat-special" => Some(ValueKindSet::COMPAT_SPECIAL),
-        "composite-mode" => Some(ValueKindSet::COMPOSITE_MODE),
         "compositing-operator" => Some(ValueKindSet::COMPOSITING_OPERATOR),
         "content-level" => Some(ValueKindSet::CONTENT_LEVEL),
         "contextual-alt-values" => Some(ValueKindSet::CONTEXTUAL_ALT_VALUES),
@@ -352,59 +277,44 @@ pub fn lookup_kind_by_name(name: &str) -> Option<ValueKindSet> {
         "event-trigger-event" => Some(ValueKindSet::EVENT_TRIGGER_EVENT),
         "filter" => Some(ValueKindSet::FILTER),
         "flex" => Some(ValueKindSet::FLEX),
-        "font-features-tech" => Some(ValueKindSet::FONT_FEATURES_TECH),
-        "font-format" => Some(ValueKindSet::FONT_FORMAT),
-        "font-tech" => Some(ValueKindSet::FONT_TECH),
         "font-variant-css2" => Some(ValueKindSet::FONT_VARIANT_CSS2),
         "font-weight-absolute" => Some(ValueKindSet::FONT_WEIGHT_ABSOLUTE),
         "font-width-css3" => Some(ValueKindSet::FONT_WIDTH_CSS3),
         "frequency" => Some(ValueKindSet::FREQUENCY),
         "generic-family" => Some(ValueKindSet::GENERIC_FAMILY),
         "grid-track" => Some(ValueKindSet::GRID_TRACK),
-        "hue-interpolation-method" => Some(ValueKindSet::HUE_INTERPOLATION_METHOD),
         "image" => Some(ValueKindSet::IMAGE),
         "image-tags" => Some(ValueKindSet::IMAGE_TAGS),
-        "init-descriptor-name" => Some(ValueKindSet::INIT_DESCRIPTOR_NAME),
         "integer" => Some(ValueKindSet::INTEGER),
         "isolation-mode" => Some(ValueKindSet::ISOLATION_MODE),
-        "keyframe-selector" => Some(ValueKindSet::KEYFRAME_SELECTOR),
         "leader-type" => Some(ValueKindSet::LEADER_TYPE),
-        "legacy-pseudo-element-selector" => Some(ValueKindSet::LEGACY_PSEUDO_ELEMENT_SELECTOR),
         "length" => Some(ValueKindSet::LENGTH),
         "ligature-values" => Some(ValueKindSet::LIGATURE_VALUES),
         "line-style" => Some(ValueKindSet::LINE_STYLE),
         "line-width" => Some(ValueKindSet::LINE_WIDTH),
         "masking-mode" => Some(ValueKindSet::MASKING_MODE),
-        "navigation-location-keyword" => Some(ValueKindSet::NAVIGATION_LOCATION_KEYWORD),
-        "navigation-type-keyword" => Some(ValueKindSet::NAVIGATION_TYPE_KEYWORD),
         "number" => Some(ValueKindSet::NUMBER),
         "numeric-figure-values" => Some(ValueKindSet::NUMERIC_FIGURE_VALUES),
         "numeric-fraction-values" => Some(ValueKindSet::NUMERIC_FRACTION_VALUES),
         "numeric-spacing-values" => Some(ValueKindSet::NUMERIC_SPACING_VALUES),
-        "page-size" => Some(ValueKindSet::PAGE_SIZE),
         "percentage" => Some(ValueKindSet::PERCENTAGE),
         "position" => Some(ValueKindSet::POSITION),
         "position-area" => Some(ValueKindSet::POSITION_AREA),
-        "pseudo-page" => Some(ValueKindSet::PSEUDO_PAGE),
         "quote" => Some(ValueKindSet::QUOTE),
         "radial-extent" => Some(ValueKindSet::RADIAL_EXTENT),
         "radial-shape" => Some(ValueKindSet::RADIAL_SHAPE),
-        "referrer-policy-modifier" => Some(ValueKindSet::REFERRER_POLICY_MODIFIER),
         "relative-size" => Some(ValueKindSet::RELATIVE_SIZE),
         "repeat-style" => Some(ValueKindSet::REPEAT_STYLE),
         "request-modifier" => Some(ValueKindSet::REQUEST_MODIFIER),
         "resolution" => Some(ValueKindSet::RESOLUTION),
         "rounding-strategy" => Some(ValueKindSet::ROUNDING_STRATEGY),
-        "scroll-button-direction" => Some(ValueKindSet::SCROLL_BUTTON_DIRECTION),
         "semitones" => Some(ValueKindSet::SEMITONES),
-        "shape-command-position" => Some(ValueKindSet::SHAPE_COMMAND_POSITION),
         "snap" => Some(ValueKindSet::SNAP),
         "source" => Some(ValueKindSet::SOURCE),
         "spacing-trim" => Some(ValueKindSet::SPACING_TRIM),
         "step-position" => Some(ValueKindSet::STEP_POSITION),
         "string" => Some(ValueKindSet::STRING),
         "symbols-type" => Some(ValueKindSet::SYMBOLS_TYPE),
-        "syntax-type-name" => Some(ValueKindSet::SYNTAX_TYPE_NAME),
         "system-family-name" => Some(ValueKindSet::SYSTEM_FAMILY_NAME),
         "text-edge" => Some(ValueKindSet::TEXT_EDGE),
         "time" => Some(ValueKindSet::TIME),
@@ -415,7 +325,6 @@ pub fn lookup_kind_by_name(name: &str) -> Option<ValueKindSet> {
         "try-size" => Some(ValueKindSet::TRY_SIZE),
         "try-tactic" => Some(ValueKindSet::TRY_TACTIC),
         "url" => Some(ValueKindSet::URL),
-        "wcag2" => Some(ValueKindSet::WCAG2),
         "length-percentage" => Some(ValueKindSet::LENGTH_PERCENTAGE),
         _ => None,
     }
@@ -424,18 +333,7 @@ pub fn lookup_kind_by_name(name: &str) -> Option<ValueKindSet> {
 pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
     match &*name.to_ascii_lowercase() {
         "-infinity" => Some(ValueKindSet::CALC_KEYWORD),
-        "-n" => Some(ValueKindSet::AN_PLUS_B),
-        "..." => Some(ValueKindSet::EVENT_TRIGGER_EVENT),
-        "'" => Some(ValueKindSet::ATTR_MATCHER | ValueKindSet::COMBINATOR),
-        "'^'" => Some(ValueKindSet::ATTR_MATCHER),
-        "'>'" => Some(ValueKindSet::COMBINATOR),
-        "'~'" => Some(ValueKindSet::ATTR_MATCHER | ValueKindSet::COMBINATOR),
-        "'$'" => Some(ValueKindSet::ATTR_MATCHER),
-        "a3" => Some(ValueKindSet::PAGE_SIZE),
-        "a4" => Some(ValueKindSet::PAGE_SIZE),
-        "a5" => Some(ValueKindSet::PAGE_SIZE),
         "a98-rgb" => Some(ValueKindSet::COLOR_SPACE),
-        "aa" => Some(ValueKindSet::WCAG2),
         "accentcolor" => Some(ValueKindSet::COLOR),
         "accentcolortext" => Some(ValueKindSet::COLOR),
         "accumulate" => Some(ValueKindSet::ANIMATION_COMPOSITION),
@@ -444,67 +342,47 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "activecaption" => Some(ValueKindSet::COLOR),
         "activetext" => Some(ValueKindSet::COLOR),
         "add" => Some(ValueKindSet::COMPOSITING_OPERATOR | ValueKindSet::ANIMATION_COMPOSITION),
-        "after" => Some(ValueKindSet::LEGACY_PSEUDO_ELEMENT_SELECTOR),
         "alias" => Some(ValueKindSet::CURSOR_PREDEFINED),
         "aliceblue" => Some(ValueKindSet::COLOR),
         "all-scroll" => Some(ValueKindSet::CURSOR_PREDEFINED),
         "allow-discrete" => Some(ValueKindSet::TRANSITION_BEHAVIOR),
         "alpha" => Some(ValueKindSet::MASKING_MODE),
-        "alphabetic" => Some(
-            ValueKindSet::BASELINE_METRIC | ValueKindSet::SYMBOLS_TYPE | ValueKindSet::TEXT_EDGE,
-        ),
+        "alphabetic" => Some(ValueKindSet::BASELINE_METRIC | ValueKindSet::SYMBOLS_TYPE),
         "alternate" => Some(ValueKindSet::ANIMATION_DIRECTION),
         "alternate-reverse" => Some(ValueKindSet::ANIMATION_DIRECTION),
-        "angle" => Some(ValueKindSet::SYNTAX_TYPE_NAME),
         "antiquewhite" => Some(ValueKindSet::COLOR),
-        "any" => Some(ValueKindSet::POSITION_AREA),
         "appworkspace" => Some(ValueKindSet::COLOR),
         "aqua" => Some(ValueKindSet::COLOR),
         "aquamarine" => Some(ValueKindSet::COLOR),
-        "at" => Some(ValueKindSet::NAVIGATION_LOCATION_KEYWORD),
         "auto" => Some(
-            ValueKindSet::CURSOR_PREDEFINED
+            ValueKindSet::BG_SIZE
+                | ValueKindSet::CURSOR_PREDEFINED
                 | ValueKindSet::TRACK_BREADTH
                 | ValueKindSet::ISOLATION_MODE
                 | ValueKindSet::LINE_STYLE
                 | ValueKindSet::ANIMATION_TIMELINE,
         ),
         "azure" => Some(ValueKindSet::COLOR),
-        "b4" => Some(ValueKindSet::PAGE_SIZE),
-        "b5" => Some(ValueKindSet::PAGE_SIZE),
-        "back" => Some(ValueKindSet::NAVIGATION_TYPE_KEYWORD),
         "background" => Some(ValueKindSet::COLOR),
         "backwards" => Some(ValueKindSet::ANIMATION_FILL_MODE),
-        "base-url" => Some(ValueKindSet::INIT_DESCRIPTOR_NAME),
+        "baseline" => Some(ValueKindSet::ALIGNMENT),
         "beige" => Some(ValueKindSet::COLOR),
         "bevel" => Some(ValueKindSet::CORNER_SHAPE),
         "bisque" => Some(ValueKindSet::COLOR),
         "black" => Some(ValueKindSet::COLOR),
         "blanchedalmond" => Some(ValueKindSet::COLOR),
-        "blank" => Some(ValueKindSet::PSEUDO_PAGE),
         "block" => Some(ValueKindSet::ANCHOR_SIZE | ValueKindSet::AXIS | ValueKindSet::DISPLAY),
-        "block-end" => Some(
-            ValueKindSet::POSITION_AREA
-                | ValueKindSet::POSITION
-                | ValueKindSet::SCROLL_BUTTON_DIRECTION,
-        ),
-        "block-start" => Some(
-            ValueKindSet::POSITION_AREA
-                | ValueKindSet::POSITION
-                | ValueKindSet::SCROLL_BUTTON_DIRECTION,
-        ),
+        "block-end" => Some(ValueKindSet::POSITION_AREA | ValueKindSet::POSITION),
+        "block-start" => Some(ValueKindSet::POSITION_AREA | ValueKindSet::POSITION),
         "blue" => Some(ValueKindSet::COLOR),
         "blueviolet" => Some(ValueKindSet::COLOR),
         "bold" => Some(ValueKindSet::FONT_WEIGHT_ABSOLUTE),
         "border-area" => Some(ValueKindSet::BG_CLIP),
         "border-box" => Some(ValueKindSet::BOX),
         "both" => Some(ValueKindSet::ANIMATION_FILL_MODE),
-        "bottom" => Some(
-            ValueKindSet::ANCHOR_SIDE
-                | ValueKindSet::POSITION_AREA
-                | ValueKindSet::POSITION
-                | ValueKindSet::SHAPE_COMMAND_POSITION,
-        ),
+        "bottom" => {
+            Some(ValueKindSet::ANCHOR_SIDE | ValueKindSet::POSITION_AREA | ValueKindSet::POSITION)
+        }
         "brown" => Some(ValueKindSet::COLOR),
         "burlywood" => Some(ValueKindSet::COLOR),
         "button" => Some(ValueKindSet::COMPAT_AUTO),
@@ -516,7 +394,6 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "cadetblue" => Some(ValueKindSet::COLOR),
         "canvas" => Some(ValueKindSet::COLOR),
         "canvastext" => Some(ValueKindSet::COLOR),
-        "cap" => Some(ValueKindSet::TEXT_EDGE),
         "caption" => Some(ValueKindSet::SYSTEM_FAMILY_NAME),
         "captiontext" => Some(ValueKindSet::COLOR),
         "ccw" => Some(ValueKindSet::ARC_SWEEP),
@@ -524,7 +401,6 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "center" => Some(
             ValueKindSet::ANCHOR_SIDE
                 | ValueKindSet::ALIGNMENT
-                | ValueKindSet::SHAPE_COMMAND_POSITION
                 | ValueKindSet::POSITION_AREA
                 | ValueKindSet::POSITION,
         ),
@@ -533,21 +409,14 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "checkbox" => Some(ValueKindSet::COMPAT_AUTO),
         "chocolate" => Some(ValueKindSet::COLOR),
         "circle" => Some(ValueKindSet::RADIAL_SHAPE),
-        "clear" => Some(ValueKindSet::COMPOSITE_MODE),
         "click" => Some(ValueKindSet::EVENT_TRIGGER_EVENT),
         "close-quote" => Some(ValueKindSet::QUOTE),
         "closest-corner" => Some(ValueKindSet::RADIAL_EXTENT),
         "closest-side" => Some(ValueKindSet::RADIAL_EXTENT),
         "col-resize" => Some(ValueKindSet::CURSOR_PREDEFINED),
-        "collection" => Some(ValueKindSet::FONT_FORMAT),
-        "color" => Some(ValueKindSet::BLEND_MODE | ValueKindSet::SYNTAX_TYPE_NAME),
+        "color" => Some(ValueKindSet::BLEND_MODE),
         "color-burn" => Some(ValueKindSet::BLEND_MODE),
-        "color-cbdt" => Some(ValueKindSet::COLOR_FONT_TECH),
-        "color-colrv0" => Some(ValueKindSet::COLOR_FONT_TECH),
-        "color-colrv1" => Some(ValueKindSet::COLOR_FONT_TECH),
         "color-dodge" => Some(ValueKindSet::BLEND_MODE),
-        "color-sbix" => Some(ValueKindSet::COLOR_FONT_TECH),
-        "color-svg" => Some(ValueKindSet::COLOR_FONT_TECH),
         "common-ligatures" => Some(ValueKindSet::LIGATURE_VALUES),
         "condensed" => Some(ValueKindSet::FONT_WIDTH_CSS3),
         "contain" => Some(ValueKindSet::BG_SIZE),
@@ -556,7 +425,7 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "contents" => Some(ValueKindSet::ANIMATEABLE_FEATURE | ValueKindSet::DISPLAY),
         "context-menu" => Some(ValueKindSet::CURSOR_PREDEFINED),
         "contextual" => Some(ValueKindSet::CONTEXTUAL_ALT_VALUES),
-        "copy" => Some(ValueKindSet::COMPOSITE_MODE | ValueKindSet::CURSOR_PREDEFINED),
+        "copy" => Some(ValueKindSet::CURSOR_PREDEFINED),
         "coral" => Some(ValueKindSet::COLOR),
         "cornflowerblue" => Some(ValueKindSet::COLOR),
         "cornsilk" => Some(ValueKindSet::COLOR),
@@ -565,7 +434,6 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "crosshair" => Some(ValueKindSet::CURSOR_PREDEFINED),
         "currentcolor" => Some(ValueKindSet::COLOR),
         "cursive" => Some(ValueKindSet::GENERIC_FAMILY),
-        "custom-ident" => Some(ValueKindSet::SYNTAX_TYPE_NAME),
         "cw" => Some(ValueKindSet::ARC_SWEEP),
         "cyan" => Some(ValueKindSet::COLOR),
         "cyclic" => Some(ValueKindSet::SYMBOLS_TYPE),
@@ -594,10 +462,6 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "deeppink" => Some(ValueKindSet::COLOR),
         "deepskyblue" => Some(ValueKindSet::COLOR),
         "default" => Some(ValueKindSet::CURSOR_PREDEFINED),
-        "destination-atop" => Some(ValueKindSet::COMPOSITE_MODE),
-        "destination-in" => Some(ValueKindSet::COMPOSITE_MODE),
-        "destination-out" => Some(ValueKindSet::COMPOSITE_MODE),
-        "destination-over" => Some(ValueKindSet::COMPOSITE_MODE),
         "diagonal-fractions" => Some(ValueKindSet::NUMERIC_FRACTION_VALUES),
         "difference" => Some(ValueKindSet::BLEND_MODE),
         "dimgray" => Some(ValueKindSet::COLOR),
@@ -608,7 +472,7 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "dodgerblue" => Some(ValueKindSet::COLOR),
         "dotted" => Some(ValueKindSet::LEADER_TYPE | ValueKindSet::LINE_STYLE),
         "double" => Some(ValueKindSet::LINE_STYLE),
-        "down" => Some(ValueKindSet::ROUNDING_STRATEGY | ValueKindSet::SCROLL_BUTTON_DIRECTION),
+        "down" => Some(ValueKindSet::ROUNDING_STRATEGY),
         "e" => Some(ValueKindSet::CALC_KEYWORD),
         "e-resize" => Some(ValueKindSet::CURSOR_PREDEFINED),
         "ease" => Some(ValueKindSet::EASING_FUNCTION),
@@ -617,14 +481,12 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "ease-out" => Some(ValueKindSet::EASING_FUNCTION),
         "element" => Some(ValueKindSet::CONTENT_LEVEL),
         "ellipse" => Some(ValueKindSet::RADIAL_SHAPE),
-        "embedded-opentype" => Some(ValueKindSet::FONT_FORMAT),
         "end" => Some(
             ValueKindSet::ANCHOR_SIDE
                 | ValueKindSet::ALIGNMENT
                 | ValueKindSet::POSITION_AREA
                 | ValueKindSet::STEP_POSITION,
         ),
-        "even" => Some(ValueKindSet::AN_PLUS_B),
         "ew-resize" => Some(ValueKindSet::CURSOR_PREDEFINED),
         "exclude" => Some(ValueKindSet::COMPOSITING_OPERATOR),
         "exclusion" => Some(ValueKindSet::BLEND_MODE),
@@ -634,16 +496,10 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "fantasy" => Some(ValueKindSet::GENERIC_FAMILY),
         "farthest-corner" => Some(ValueKindSet::RADIAL_EXTENT),
         "farthest-side" => Some(ValueKindSet::RADIAL_EXTENT),
-        "features-aat" => Some(ValueKindSet::FONT_FEATURES_TECH),
-        "features-graphite" => Some(ValueKindSet::FONT_FEATURES_TECH),
-        "features-opentype" => Some(ValueKindSet::FONT_FEATURES_TECH),
         "field" => Some(ValueKindSet::COLOR),
         "fieldtext" => Some(ValueKindSet::COLOR),
         "fill-box" => Some(ValueKindSet::BOX),
         "firebrick" => Some(ValueKindSet::COLOR),
-        "first" => Some(ValueKindSet::ALIGNMENT | ValueKindSet::PSEUDO_PAGE),
-        "first-letter" => Some(ValueKindSet::LEGACY_PSEUDO_ELEMENT_SELECTOR),
-        "first-line" => Some(ValueKindSet::LEGACY_PSEUDO_ELEMENT_SELECTOR),
         "fixed" => Some(ValueKindSet::ATTACHMENT | ValueKindSet::SYMBOLS_TYPE),
         "flex" => Some(ValueKindSet::DISPLAY),
         "flex-end" => Some(ValueKindSet::ALIGNMENT),
@@ -657,9 +513,7 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "flow" => Some(ValueKindSet::DISPLAY),
         "flow-root" => Some(ValueKindSet::DISPLAY),
         "forestgreen" => Some(ValueKindSet::COLOR),
-        "forward" => Some(ValueKindSet::NAVIGATION_TYPE_KEYWORD),
         "forwards" => Some(ValueKindSet::ANIMATION_FILL_MODE),
-        "from" => Some(ValueKindSet::KEYFRAME_SELECTOR | ValueKindSet::NAVIGATION_LOCATION_KEYWORD),
         "fuchsia" => Some(ValueKindSet::COLOR),
         "full-width" => Some(ValueKindSet::EAST_ASIAN_WIDTH_VALUES),
         "gainsboro" => Some(ValueKindSet::COLOR),
@@ -679,7 +533,6 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "half-border-box" => Some(ValueKindSet::BOX),
         "hanging" => Some(ValueKindSet::BASELINE_METRIC),
         "hard-light" => Some(ValueKindSet::BLEND_MODE),
-        "hash" => Some(ValueKindSet::INIT_DESCRIPTOR_NAME),
         "height" => Some(ValueKindSet::ANCHOR_SIZE),
         "help" => Some(ValueKindSet::CURSOR_PREDEFINED),
         "hidden" => Some(ValueKindSet::LINE_STYLE),
@@ -687,23 +540,18 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "highlighttext" => Some(ValueKindSet::COLOR),
         "historical-ligatures" => Some(ValueKindSet::LIGATURE_VALUES),
         "honeydew" => Some(ValueKindSet::COLOR),
-        "hostname" => Some(ValueKindSet::INIT_DESCRIPTOR_NAME),
         "hotpink" => Some(ValueKindSet::COLOR),
         "hsl" => Some(ValueKindSet::COLOR_SPACE),
         "hue" => Some(ValueKindSet::BLEND_MODE),
         "hwb" => Some(ValueKindSet::COLOR_SPACE),
-        "i" => Some(ValueKindSet::ATTR_MODIFIER),
         "icon" => Some(ValueKindSet::SYSTEM_FAMILY_NAME),
         "ideograph-alpha" => Some(ValueKindSet::AUTOSPACE),
         "ideograph-numeric" => Some(ValueKindSet::AUTOSPACE),
         "ideographic" => Some(ValueKindSet::BASELINE_METRIC | ValueKindSet::TEXT_EDGE),
         "ideographic-ink" => Some(ValueKindSet::TEXT_EDGE),
-        "image" => Some(ValueKindSet::SYNTAX_TYPE_NAME),
         "inactiveborder" => Some(ValueKindSet::COLOR),
         "inactivecaption" => Some(ValueKindSet::COLOR),
         "inactivecaptiontext" => Some(ValueKindSet::COLOR),
-        "increasing" => Some(ValueKindSet::HUE_INTERPOLATION_METHOD),
-        "incremental" => Some(ValueKindSet::FONT_TECH),
         "indianred" => Some(ValueKindSet::COLOR),
         "indigo" => Some(ValueKindSet::COLOR),
         "infinity" => Some(ValueKindSet::CALC_KEYWORD),
@@ -711,29 +559,18 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "infotext" => Some(ValueKindSet::COLOR),
         "inline" => Some(ValueKindSet::ANCHOR_SIZE | ValueKindSet::AXIS | ValueKindSet::DISPLAY),
         "inline-block" => Some(ValueKindSet::DISPLAY),
-        "inline-end" => Some(
-            ValueKindSet::POSITION_AREA
-                | ValueKindSet::POSITION
-                | ValueKindSet::SCROLL_BUTTON_DIRECTION,
-        ),
+        "inline-end" => Some(ValueKindSet::POSITION_AREA | ValueKindSet::POSITION),
         "inline-flex" => Some(ValueKindSet::DISPLAY),
         "inline-grid" => Some(ValueKindSet::DISPLAY),
-        "inline-start" => Some(
-            ValueKindSet::POSITION_AREA
-                | ValueKindSet::POSITION
-                | ValueKindSet::SCROLL_BUTTON_DIRECTION,
-        ),
+        "inline-start" => Some(ValueKindSet::POSITION_AREA | ValueKindSet::POSITION),
         "inline-table" => Some(ValueKindSet::DISPLAY),
         "insert" => Some(ValueKindSet::AUTOSPACE),
         "inset" => Some(ValueKindSet::LINE_STYLE),
         "inside" => Some(ValueKindSet::ANCHOR_SIDE),
-        "integer" => Some(ValueKindSet::SYNTAX_TYPE_NAME),
         "interest" => Some(ValueKindSet::EVENT_TRIGGER_EVENT),
         "intersect" => Some(ValueKindSet::COMPOSITING_OPERATOR),
         "isolate" => Some(ValueKindSet::ISOLATION_MODE),
         "ivory" => Some(ValueKindSet::COLOR),
-        "jis-b4" => Some(ValueKindSet::PAGE_SIZE),
-        "jis-b5" => Some(ValueKindSet::PAGE_SIZE),
         "jis04" => Some(ValueKindSet::EAST_ASIAN_VARIANT_VALUES),
         "jis78" => Some(ValueKindSet::EAST_ASIAN_VARIANT_VALUES),
         "jis83" => Some(ValueKindSet::EAST_ASIAN_VARIANT_VALUES),
@@ -750,23 +587,14 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "lavenderblush" => Some(ValueKindSet::COLOR),
         "lawngreen" => Some(ValueKindSet::COLOR),
         "lch" => Some(ValueKindSet::COLOR_SPACE),
-        "ledger" => Some(ValueKindSet::PAGE_SIZE),
-        "left" => Some(
-            ValueKindSet::ANCHOR_SIDE
-                | ValueKindSet::SHAPE_COMMAND_POSITION
-                | ValueKindSet::POSITION
-                | ValueKindSet::SCROLL_BUTTON_DIRECTION,
-        ),
-        "legal" => Some(ValueKindSet::PAGE_SIZE),
+        "left" => {
+            Some(ValueKindSet::ANCHOR_SIDE | ValueKindSet::POSITION_AREA | ValueKindSet::POSITION)
+        }
         "lemonchiffon" => Some(ValueKindSet::COLOR),
-        "length" => Some(ValueKindSet::SYNTAX_TYPE_NAME),
-        "length-percentage" => Some(ValueKindSet::SYNTAX_TYPE_NAME),
-        "letter" => Some(ValueKindSet::PAGE_SIZE),
         "lightblue" => Some(ValueKindSet::COLOR),
         "lightcoral" => Some(ValueKindSet::COLOR),
         "lightcyan" => Some(ValueKindSet::COLOR),
         "lighten" => Some(ValueKindSet::BLEND_MODE),
-        "lighter" => Some(ValueKindSet::COMPOSITE_MODE),
         "lightgoldenrodyellow" => Some(ValueKindSet::COLOR),
         "lightgray" => Some(ValueKindSet::COLOR),
         "lightgreen" => Some(ValueKindSet::COLOR),
@@ -788,7 +616,6 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "linktext" => Some(ValueKindSet::COLOR),
         "listbox" => Some(ValueKindSet::COMPAT_AUTO),
         "local" => Some(ValueKindSet::ATTACHMENT),
-        "longer" => Some(ValueKindSet::HUE_INTERPOLATION_METHOD),
         "ltr" => Some(ValueKindSet::IMAGE_TAGS),
         "luminance" => Some(ValueKindSet::MASKING_MODE),
         "luminosity" => Some(ValueKindSet::BLEND_MODE),
@@ -835,9 +662,8 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "navajowhite" => Some(ValueKindSet::COLOR),
         "navy" => Some(ValueKindSet::COLOR),
         "ne-resize" => Some(ValueKindSet::CURSOR_PREDEFINED),
-        "nearest" => Some(ValueKindSet::SOURCE | ValueKindSet::ROUNDING_STRATEGY),
+        "nearest" => Some(ValueKindSet::ROUNDING_STRATEGY | ValueKindSet::SOURCE),
         "nesw-resize" => Some(ValueKindSet::CURSOR_PREDEFINED),
-        "next" => Some(ValueKindSet::SCROLL_BUTTON_DIRECTION),
         "no-autospace" => Some(ValueKindSet::AUTOSPACE),
         "no-close-quote" => Some(ValueKindSet::QUOTE),
         "no-common-ligatures" => Some(ValueKindSet::LIGATURE_VALUES),
@@ -846,7 +672,6 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "no-drop" => Some(ValueKindSet::CURSOR_PREDEFINED),
         "no-historical-ligatures" => Some(ValueKindSet::LIGATURE_VALUES),
         "no-open-quote" => Some(ValueKindSet::QUOTE),
-        "no-referrer-when-downgrade" => Some(ValueKindSet::REFERRER_POLICY_MODIFIER),
         "no-repeat" => Some(ValueKindSet::REPEAT_STYLE),
         "none" => Some(
             ValueKindSet::CURSOR_PREDEFINED
@@ -867,11 +692,9 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "not-allowed" => Some(ValueKindSet::CURSOR_PREDEFINED),
         "notch" => Some(ValueKindSet::CORNER_SHAPE),
         "ns-resize" => Some(ValueKindSet::CURSOR_PREDEFINED),
-        "number" => Some(ValueKindSet::ATTR_TYPE | ValueKindSet::SYNTAX_TYPE_NAME),
         "numeric" => Some(ValueKindSet::SYMBOLS_TYPE),
         "nw-resize" => Some(ValueKindSet::CURSOR_PREDEFINED),
         "nwse-resize" => Some(ValueKindSet::CURSOR_PREDEFINED),
-        "odd" => Some(ValueKindSet::AN_PLUS_B),
         "oklab" => Some(ValueKindSet::COLOR_SPACE),
         "oklch" => Some(ValueKindSet::COLOR_SPACE),
         "oldlace" => Some(ValueKindSet::COLOR),
@@ -879,70 +702,51 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "olive" => Some(ValueKindSet::COLOR),
         "olivedrab" => Some(ValueKindSet::COLOR),
         "open-quote" => Some(ValueKindSet::QUOTE),
-        "opentype" => Some(ValueKindSet::FONT_FORMAT),
         "orange" => Some(ValueKindSet::COLOR),
         "orangered" => Some(ValueKindSet::COLOR),
         "orchid" => Some(ValueKindSet::COLOR),
-        "origin" => Some(ValueKindSet::REFERRER_POLICY_MODIFIER),
-        "origin-when-cross-origin" => Some(ValueKindSet::REFERRER_POLICY_MODIFIER),
         "outset" => Some(ValueKindSet::LINE_STYLE),
         "outside" => Some(ValueKindSet::ANCHOR_SIDE),
         "overlay" => Some(ValueKindSet::BLEND_MODE),
         "padding-box" => Some(ValueKindSet::BOX),
         "palegoldenrod" => Some(ValueKindSet::COLOR),
         "palegreen" => Some(ValueKindSet::COLOR),
-        "palettes" => Some(ValueKindSet::FONT_TECH),
         "paleturquoise" => Some(ValueKindSet::COLOR),
         "palevioletred" => Some(ValueKindSet::COLOR),
         "papayawhip" => Some(ValueKindSet::COLOR),
-        "pathname" => Some(ValueKindSet::INIT_DESCRIPTOR_NAME),
         "paused" => Some(ValueKindSet::ANIMATION_PLAY_STATE),
         "peachpuff" => Some(ValueKindSet::COLOR),
-        "percentage" => Some(ValueKindSet::SYNTAX_TYPE_NAME),
         "peru" => Some(ValueKindSet::COLOR),
         "pi" => Some(ValueKindSet::CALC_KEYWORD),
         "pink" => Some(ValueKindSet::COLOR),
         "plum" => Some(ValueKindSet::COLOR),
-        "plus-darker" => Some(ValueKindSet::COMPOSITE_MODE),
-        "plus-lighter" => Some(ValueKindSet::COMPOSITE_MODE),
         "pointer" => Some(ValueKindSet::CURSOR_PREDEFINED),
-        "port" => Some(ValueKindSet::INIT_DESCRIPTOR_NAME),
         "powderblue" => Some(ValueKindSet::COLOR),
-        "prev" => Some(ValueKindSet::SCROLL_BUTTON_DIRECTION),
         "progress" => Some(ValueKindSet::CURSOR_PREDEFINED),
         "progress-bar" => Some(ValueKindSet::COMPAT_AUTO),
         "prophoto-rgb" => Some(ValueKindSet::COLOR_SPACE),
         "proportional-nums" => Some(ValueKindSet::NUMERIC_SPACING_VALUES),
         "proportional-width" => Some(ValueKindSet::EAST_ASIAN_WIDTH_VALUES),
-        "protocol" => Some(ValueKindSet::INIT_DESCRIPTOR_NAME),
         "punctuation" => Some(ValueKindSet::AUTOSPACE),
         "purple" => Some(ValueKindSet::COLOR),
         "radio" => Some(ValueKindSet::COMPAT_AUTO),
-        "raw-string" => Some(ValueKindSet::ATTR_TYPE),
         "rebeccapurple" => Some(ValueKindSet::COLOR),
         "rec2020" => Some(ValueKindSet::COLOR_SPACE),
         "rec2100-hlg" => Some(ValueKindSet::COLOR_SPACE),
         "rec2100-linear" => Some(ValueKindSet::COLOR_SPACE),
         "rec2100-pq" => Some(ValueKindSet::COLOR_SPACE),
         "red" => Some(ValueKindSet::COLOR),
-        "reload" => Some(ValueKindSet::NAVIGATION_TYPE_KEYWORD),
         "repeat" => Some(ValueKindSet::REPEAT_STYLE),
         "repeat-block" => Some(ValueKindSet::REPEAT_STYLE),
         "repeat-inline" => Some(ValueKindSet::REPEAT_STYLE),
         "repeat-x" => Some(ValueKindSet::REPEAT_STYLE),
         "repeat-y" => Some(ValueKindSet::REPEAT_STYLE),
         "replace" => Some(ValueKindSet::AUTOSPACE | ValueKindSet::ANIMATION_COMPOSITION),
-        "resolution" => Some(ValueKindSet::SYNTAX_TYPE_NAME),
         "reverse" => Some(ValueKindSet::ANIMATION_DIRECTION),
         "ridge" => Some(ValueKindSet::LINE_STYLE),
-        "right" => Some(
-            ValueKindSet::ANCHOR_SIDE
-                | ValueKindSet::SHAPE_COMMAND_POSITION
-                | ValueKindSet::POSITION_AREA
-                | ValueKindSet::POSITION
-                | ValueKindSet::PSEUDO_PAGE
-                | ValueKindSet::SCROLL_BUTTON_DIRECTION,
-        ),
+        "right" => {
+            Some(ValueKindSet::ANCHOR_SIDE | ValueKindSet::POSITION_AREA | ValueKindSet::POSITION)
+        }
         "root" => Some(ValueKindSet::SOURCE),
         "rosybrown" => Some(ValueKindSet::COLOR),
         "round" => Some(ValueKindSet::CORNER_SHAPE | ValueKindSet::REPEAT_STYLE),
@@ -956,12 +760,10 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "ruby-text-container" => Some(ValueKindSet::DISPLAY),
         "run-in" => Some(ValueKindSet::DISPLAY),
         "running" => Some(ValueKindSet::ANIMATION_PLAY_STATE),
-        "s" => Some(ValueKindSet::ATTR_MODIFIER),
         "s-resize" => Some(ValueKindSet::CURSOR_PREDEFINED),
         "saddlebrown" => Some(ValueKindSet::COLOR),
         "safe" => Some(ValueKindSet::ALIGNMENT),
         "salmon" => Some(ValueKindSet::COLOR),
-        "same-origin" => Some(ValueKindSet::REFERRER_POLICY_MODIFIER),
         "sandybrown" => Some(ValueKindSet::COLOR),
         "sans-serif" => Some(ValueKindSet::GENERIC_FAMILY),
         "saturation" => Some(ValueKindSet::BLEND_MODE),
@@ -972,7 +774,6 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "scrollbar" => Some(ValueKindSet::COLOR),
         "se-resize" => Some(ValueKindSet::CURSOR_PREDEFINED),
         "seagreen" => Some(ValueKindSet::COLOR),
-        "search" => Some(ValueKindSet::INIT_DESCRIPTOR_NAME),
         "searchfield" => Some(ValueKindSet::COMPAT_AUTO),
         "seashell" => Some(ValueKindSet::COLOR),
         "selecteditem" => Some(ValueKindSet::COLOR),
@@ -997,7 +798,6 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "semi-condensed" => Some(ValueKindSet::FONT_WIDTH_CSS3),
         "semi-expanded" => Some(ValueKindSet::FONT_WIDTH_CSS3),
         "serif" => Some(ValueKindSet::GENERIC_FAMILY),
-        "shorter" => Some(ValueKindSet::HUE_INTERPOLATION_METHOD),
         "sides" => Some(ValueKindSet::RADIAL_EXTENT),
         "sienna" => Some(ValueKindSet::COLOR),
         "silver" => Some(ValueKindSet::COLOR),
@@ -1013,10 +813,6 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "snow" => Some(ValueKindSet::COLOR),
         "soft-light" => Some(ValueKindSet::BLEND_MODE),
         "solid" => Some(ValueKindSet::LEADER_TYPE | ValueKindSet::LINE_STYLE),
-        "source-atop" => Some(ValueKindSet::COMPOSITE_MODE),
-        "source-in" => Some(ValueKindSet::COMPOSITE_MODE),
-        "source-out" => Some(ValueKindSet::COMPOSITE_MODE),
-        "source-over" => Some(ValueKindSet::COMPOSITE_MODE),
         "space" => Some(ValueKindSet::LEADER_TYPE | ValueKindSet::REPEAT_STYLE),
         "space-all" => Some(ValueKindSet::SPACING_TRIM),
         "space-around" => Some(ValueKindSet::ALIGNMENT),
@@ -1058,7 +854,6 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
             ValueKindSet::ANCHOR_SIDE
                 | ValueKindSet::ALIGNMENT
                 | ValueKindSet::POSITION_AREA
-                | ValueKindSet::POSITION
                 | ValueKindSet::STEP_POSITION,
         ),
         "status-bar" => Some(ValueKindSet::SYSTEM_FAMILY_NAME),
@@ -1066,12 +861,8 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "step-end" => Some(ValueKindSet::EASING_FUNCTION),
         "step-start" => Some(ValueKindSet::EASING_FUNCTION),
         "stretch" => Some(ValueKindSet::ALIGNMENT),
-        "strict-origin" => Some(ValueKindSet::REFERRER_POLICY_MODIFIER),
-        "strict-origin-when-cross-origin" => Some(ValueKindSet::REFERRER_POLICY_MODIFIER),
-        "string" => Some(ValueKindSet::SYNTAX_TYPE_NAME),
         "stroke-box" => Some(ValueKindSet::BOX),
         "subtract" => Some(ValueKindSet::COMPOSITING_OPERATOR),
-        "svg" => Some(ValueKindSet::FONT_FORMAT),
         "sw-resize" => Some(ValueKindSet::CURSOR_PREDEFINED),
         "symbolic" => Some(ValueKindSet::SYMBOLS_TYPE),
         "system-ui" => Some(ValueKindSet::GENERIC_FAMILY),
@@ -1105,25 +896,17 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "threedhighlight" => Some(ValueKindSet::COLOR),
         "threedlightshadow" => Some(ValueKindSet::COLOR),
         "threedshadow" => Some(ValueKindSet::COLOR),
-        "time" => Some(ValueKindSet::SYNTAX_TYPE_NAME),
-        "to" => Some(ValueKindSet::KEYFRAME_SELECTOR | ValueKindSet::NAVIGATION_LOCATION_KEYWORD),
         "to-zero" => Some(ValueKindSet::ROUNDING_STRATEGY),
         "tomato" => Some(ValueKindSet::COLOR),
-        "top" => Some(
-            ValueKindSet::ANCHOR_SIDE
-                | ValueKindSet::POSITION_AREA
-                | ValueKindSet::POSITION
-                | ValueKindSet::SHAPE_COMMAND_POSITION,
-        ),
+        "top" => {
+            Some(ValueKindSet::ANCHOR_SIDE | ValueKindSet::POSITION_AREA | ValueKindSet::POSITION)
+        }
         "touch" => Some(ValueKindSet::EVENT_TRIGGER_EVENT),
         "traditional" => Some(ValueKindSet::EAST_ASIAN_VARIANT_VALUES),
-        "transform-function" => Some(ValueKindSet::SYNTAX_TYPE_NAME),
         "transparent" => Some(ValueKindSet::COLOR),
-        "traverse" => Some(ValueKindSet::NAVIGATION_TYPE_KEYWORD),
         "trim-all" => Some(ValueKindSet::SPACING_TRIM),
         "trim-both" => Some(ValueKindSet::SPACING_TRIM),
         "trim-start" => Some(ValueKindSet::SPACING_TRIM),
-        "truetype" => Some(ValueKindSet::FONT_FORMAT),
         "turquoise" => Some(ValueKindSet::COLOR),
         "ui-monospace" => Some(ValueKindSet::GENERIC_FAMILY),
         "ui-rounded" => Some(ValueKindSet::GENERIC_FAMILY),
@@ -1132,17 +915,13 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "ultra-condensed" => Some(ValueKindSet::FONT_WIDTH_CSS3),
         "ultra-expanded" => Some(ValueKindSet::FONT_WIDTH_CSS3),
         "unsafe" => Some(ValueKindSet::ALIGNMENT),
-        "unsafe-url)" => Some(ValueKindSet::REFERRER_POLICY_MODIFIER),
-        "up" => Some(ValueKindSet::ROUNDING_STRATEGY | ValueKindSet::SCROLL_BUTTON_DIRECTION),
-        "url" => Some(ValueKindSet::SYNTAX_TYPE_NAME),
-        "variations" => Some(ValueKindSet::FONT_TECH),
+        "up" => Some(ValueKindSet::ROUNDING_STRATEGY),
         "vertical-text" => Some(ValueKindSet::CURSOR_PREDEFINED),
         "view-box" => Some(ValueKindSet::BOX),
         "violet" => Some(ValueKindSet::COLOR),
         "visitedtext" => Some(ValueKindSet::COLOR),
         "w-resize" => Some(ValueKindSet::CURSOR_PREDEFINED),
         "wait" => Some(ValueKindSet::CURSOR_PREDEFINED),
-        "wcag2" => Some(ValueKindSet::WCAG2),
         "wheat" => Some(ValueKindSet::COLOR),
         "white" => Some(ValueKindSet::COLOR),
         "whitesmoke" => Some(ValueKindSet::COLOR),
@@ -1150,22 +929,11 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "window" => Some(ValueKindSet::COLOR),
         "windowframe" => Some(ValueKindSet::COLOR),
         "windowtext" => Some(ValueKindSet::COLOR),
-        "woff" => Some(ValueKindSet::FONT_FORMAT),
-        "woff2" => Some(ValueKindSet::FONT_FORMAT),
         "x" => Some(ValueKindSet::AXIS),
-        "x-end" => Some(
-            ValueKindSet::SHAPE_COMMAND_POSITION
-                | ValueKindSet::POSITION_AREA
-                | ValueKindSet::POSITION,
-        ),
+        "x-end" => Some(ValueKindSet::POSITION_AREA | ValueKindSet::POSITION),
         "x-large" => Some(ValueKindSet::ABSOLUTE_SIZE),
         "x-small" => Some(ValueKindSet::ABSOLUTE_SIZE),
-        "x-start" => Some(
-            ValueKindSet::SHAPE_COMMAND_POSITION
-                | ValueKindSet::POSITION_AREA
-                | ValueKindSet::POSITION,
-        ),
-        "xor" => Some(ValueKindSet::COMPOSITE_MODE),
+        "x-start" => Some(ValueKindSet::POSITION_AREA | ValueKindSet::POSITION),
         "xx-large" => Some(ValueKindSet::ABSOLUTE_SIZE),
         "xx-small" => Some(ValueKindSet::ABSOLUTE_SIZE),
         "xxx-large" => Some(ValueKindSet::ABSOLUTE_SIZE),
@@ -1173,16 +941,8 @@ pub fn lookup_keyword_kinds(name: &str) -> Option<ValueKindSet> {
         "xyz-d50" => Some(ValueKindSet::COLOR_SPACE),
         "xyz-d65" => Some(ValueKindSet::COLOR_SPACE),
         "y" => Some(ValueKindSet::AXIS),
-        "y-end" => Some(
-            ValueKindSet::POSITION_AREA
-                | ValueKindSet::POSITION
-                | ValueKindSet::SHAPE_COMMAND_POSITION,
-        ),
-        "y-start" => Some(
-            ValueKindSet::POSITION_AREA
-                | ValueKindSet::POSITION
-                | ValueKindSet::SHAPE_COMMAND_POSITION,
-        ),
+        "y-end" => Some(ValueKindSet::POSITION_AREA | ValueKindSet::POSITION),
+        "y-start" => Some(ValueKindSet::POSITION_AREA | ValueKindSet::POSITION),
         "yellow" => Some(ValueKindSet::COLOR),
         "yellowgreen" => Some(ValueKindSet::COLOR),
         "zoom-in" => Some(ValueKindSet::CURSOR_PREDEFINED),

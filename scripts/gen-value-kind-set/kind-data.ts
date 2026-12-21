@@ -3,7 +3,13 @@ import css from "@webref/css";
 
 import { buildDimensionUnitToKinds } from "./dimension-unit-kinds.ts";
 import { buildFunctionToKinds } from "./function-kinds.ts";
-import { buildKeywordToTypes, extractTerminalTypes } from "./keyword-kinds.ts";
+import {
+  assertAggregationIsUsed,
+  buildAggregation,
+  buildKeywordToTypes,
+  extractTerminalTypes,
+} from "./keyword-kinds.ts";
+import { collectValueTypes, type SpecData } from "./syntax.ts";
 
 // lightningcss SyntaxComponentKind variants that share a bit with keyword kinds.
 // Names must match the keyword-kinds naming convention so that overlapping
@@ -25,7 +31,13 @@ export const SYNTAX_COMPONENT_KINDS: { kind: string; variant: string }[] = [
   { kind: "custom-ident", variant: "CustomIdent" },
 ];
 
+// Kinds that are a union of other kinds instead of having a bit of their own.
+export const COMPOSITE_KINDS: { kind: string; variant: string; members: string[] }[] = [
+  { kind: "length-percentage", variant: "LengthPercentage", members: ["length", "percentage"] },
+];
+
 export interface KindData {
+  /** Kinds with a bit of their own, without COMPOSITE_KINDS. */
   allKinds: string[];
   keywordMap: Record<string, string[]>;
   functionMap: Record<string, string[]>;
@@ -48,10 +60,15 @@ function collectAllKinds(...maps: Record<string, string[]>[]): string[] {
 }
 
 export async function loadKindData(): Promise<KindData> {
-  const data = await css.listAll();
-  const terminalTypes = extractTerminalTypes(data.types ?? []);
-  const keywordMap = buildKeywordToTypes(terminalTypes);
-  const functionMap = buildFunctionToKinds(data.functions ?? []);
+  const data = (await css.listAll()) as SpecData;
+  const valueTypeNames = collectValueTypes(data);
+  const valueTypes = data.types.filter(({ name }) => valueTypeNames.has(name));
+
+  const terminalTypes = extractTerminalTypes(valueTypes);
+  const aggregation = buildAggregation(valueTypes);
+  assertAggregationIsUsed(terminalTypes, aggregation);
+  const keywordMap = buildKeywordToTypes(terminalTypes, aggregation);
+  const functionMap = buildFunctionToKinds(data.functions);
   const dimensionUnitMap = buildDimensionUnitToKinds();
   const allKinds = collectAllKinds(keywordMap, functionMap, dimensionUnitMap);
 

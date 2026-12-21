@@ -1,8 +1,9 @@
-import type { KindData } from "./kind-data.ts";
+import { COMPOSITE_KINDS, type KindData } from "./kind-data.ts";
 
 export function generateValueKindSchema({ allKinds }: Pick<KindData, "allKinds">): string {
-  // length-percentage is a composite alias (Length | Percentage) not present in allKinds
-  const kinds = [...allKinds, "length-percentage"].sort((a, b) => a.localeCompare(b));
+  const kinds = [...allKinds, ...COMPOSITE_KINDS.map(({ kind }) => kind)].sort((a, b) =>
+    a.localeCompare(b),
+  );
 
   const schema = {
     $schema: "http://json-schema.org/draft-07/schema#",
@@ -76,7 +77,9 @@ export function generateKindDoc({
     "frequency",
   ];
   const prioritizedSet = new Set(prioritized);
-  const rest = [...allKinds, "length-percentage"].filter((k) => !prioritizedSet.has(k));
+  const rest = [...allKinds, ...COMPOSITE_KINDS.map(({ kind }) => kind)].filter(
+    (k) => !prioritizedSet.has(k),
+  );
   const orderedKinds = [...prioritized, ...rest];
   const restLines: string[] = [];
 
@@ -87,11 +90,9 @@ export function generateKindDoc({
 
     // Prefer units and short lowercase keywords as representative examples.
     // Deprioritize generic keywords that appear across many kinds.
-    // Workaround: exclude keywords containing ")" — the spec data includes
-    // malformed entries like "unsafe-url)" (referrer-policy-modifier).
     const generic = new Set(["auto", "none", "normal", "inherit", "initial", "unset"]);
     const shortKeywords = keywords
-      .filter((k) => k === k.toLowerCase() && /^[a-z]/.test(k) && !k.includes(")"))
+      .filter((k) => k === k.toLowerCase() && /^[a-z]/.test(k))
       .sort(
         (a, b) =>
           (generic.has(a) ? 1 : 0) - (generic.has(b) ? 1 : 0) ||
