@@ -1,6 +1,9 @@
 {
   "ignoreDependencies": ["bumpp"],
   "workspaces": {
+    "scripts/gen-value-kind-set": {
+      "entry": ["main.ts", "*.test.ts"]
+    },
     "packages/css-var-kit": {
       "entry": ["bin/css-var-kit.js"]
     },

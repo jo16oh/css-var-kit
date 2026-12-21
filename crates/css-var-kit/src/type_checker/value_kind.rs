@@ -661,6 +661,22 @@ mod tests {
         }
     }
 
+    #[test]
+    fn keyword_that_needs_another_component_is_unknown() {
+        // `[ first | last ]? && baseline` and `[ shorter | longer | … ] hue`
+        assert!(matches!(kind_of("first"), ValueKind::Unknown(_)));
+        assert!(matches!(kind_of("shorter"), ValueKind::Unknown(_)));
+        assert_single("baseline", ValueKindSet::ALIGNMENT);
+    }
+
+    #[test]
+    fn keyword_outside_property_values_is_unknown() {
+        // A pseudo-element, a font format and a `@page` size
+        assert!(matches!(kind_of("after"), ValueKind::Unknown(_)));
+        assert!(matches!(kind_of("woff2"), ValueKind::Unknown(_)));
+        assert!(matches!(kind_of("a4"), ValueKind::Unknown(_)));
+    }
+
     // ── calc() / math functions ──
 
     #[test]

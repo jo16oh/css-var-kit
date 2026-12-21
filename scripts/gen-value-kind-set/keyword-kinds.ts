@@ -1,11 +1,14 @@
-interface TypeEntry {
-  name: string;
-  syntax?: string;
-  extended: unknown[];
-}
+import { type SpecEntry, standaloneKeywords, standaloneTypes } from "./syntax.ts";
+
+// Types that absorb every type listed as an alternative in their syntax, transitively:
+// `<easing-function> = <linear-easing-function> | <cubic-bezier-easing-function> | …`.
+// The members come from the spec, so a type it adds or splits off joins the right kind by itself.
+// This is opt-in because an alternative is often a kind of its own (`<bg-clip> = <visual-box> | …`).
+const HIERARCHY_ROOTS = ["color", "easing-function", "generic-family", "position", "repeat-style"];
 
 // Aggregation map: terminal type → semantic kind.
-// Only entries that merge multiple terminal types into one kind are listed.
+// Only merges that the spec's type hierarchy does not express are listed;
+// HIERARCHY_ROOTS covers the others.
 // Unlisted types pass through with their original name.
 //
 // Aggregation criteria: merge types when a user would naturally consider
@@ -14,15 +17,6 @@ interface TypeEntry {
 //   - Same slot in the same property (mutually exclusive alternatives)
 //   - Type hierarchy where child is always valid in parent position
 const AGGREGATION_MAP: Record<string, string> = {
-  // All color definition methods resolve to the same <color> type:
-  // named-color (red, blue), system-color (Canvas), deprecated-color (ActiveBorder),
-  // color (currentColor), color-base (transparent)
-  "named-color": "color",
-  "system-color": "color",
-  "deprecated-color": "color",
-  color: "color",
-  "color-base": "color",
-
   // All color space identifiers appear at the same <color-space> position:
   // predefined-rgb (srgb, display-p3), rectangular (lab, oklab),
   // polar (hsl, oklch), xyz (xyz, xyz-d50)
@@ -31,18 +25,6 @@ const AGGREGATION_MAP: Record<string, string> = {
   "polar-color-space": "color-space",
   "xyz-space": "color-space",
 
-  // All easing function keywords appear at the same <easing-function> position:
-  // linear-easing (linear), cubic-bezier (ease, ease-in-out),
-  // step-easing (step-start, step-end)
-  "linear-easing-function": "easing-function",
-  "cubic-bezier-easing-function": "easing-function",
-  "step-easing-function": "easing-function",
-
-  // Both generic font family types appear at the same <generic-family> position:
-  // generic-complete (serif, sans-serif), generic-incomplete (ui-serif, ui-monospace)
-  "generic-complete": "generic-family",
-  "generic-incomplete": "generic-family",
-
   // All box model types share a hierarchy and their keywords
   // are interchangeable where a parent type is expected:
   // geometry-box → shape-box → visual-box, coord-box → paint-box → visual-box
@@ -50,11 +32,7 @@ const AGGREGATION_MAP: Record<string, string> = {
   "shape-box": "box",
   "paint-box": "box",
   "coord-box": "box",
-  "layout-box": "box",
   "geometry-box": "box",
-
-  // <repetition> is a child of <repeat-style>, both for background-repeat
-  repetition: "repeat-style",
 
   // All display subtypes are valid as the sole value of `display`:
   // display-outside (block, inline), display-inside (flex, grid),
@@ -84,16 +62,8 @@ const AGGREGATION_MAP: Record<string, string> = {
   "single-transition-property": "transition-property",
   "transition-behavior-value": "transition-behavior",
 
-  // All position sub-types and side-or-corner share the same position keywords
-  // (left, right, top, bottom, center, etc.)
-  "position-one": "position",
-  "position-two": "position",
-  "position-three": "position",
-  "position-four": "position",
+  // side-or-corner shares its keywords (left, right, top, bottom) with <position>
   "side-or-corner": "position",
-
-  // position-area and position-area-query share the same anchor positioning keywords
-  "position-area-query": "position-area",
 
   // All three ligature value types appear at the same position in font-variant-ligatures
   "common-lig-values": "ligature-values",
@@ -106,76 +76,76 @@ const AGGREGATION_MAP: Record<string, string> = {
   // <inflexible-breadth> is a subset of <track-breadth> (min-content, max-content, auto)
   "inflexible-breadth": "track-breadth",
 
-  // scroller (scroll(), view()) and pointer-source (pointer()) share
-  // identical keywords: root, nearest, self
+  // <scroller> only names the argument of scroll(): root, nearest, self
   scroller: "source",
-  "pointer-source": "source",
-
-  // axis and pointer-axis share identical keywords: block, inline, x, y
-  "pointer-axis": "axis",
 
   // outline-style accepts the same keywords as border-style (+ auto)
   "outline-line-style": "line-style",
-
-  // Both shape command position types describe positions within CSS shapes
-  "horizontal-line-command": "shape-command-position",
-  "vertical-line-command": "shape-command-position",
 
   // corner-shape-value is a child of corner-shape
   "corner-shape-value": "corner-shape",
 };
 
-function extractKeywords(syntax: string): string[] {
-  return syntax
-    .split("|")
-    .map((s) => s.trim())
-    .map((s) => s.replace(/^\[|\]$/g, "").trim())
-    .filter(
-      (s) =>
-        s.length > 0 &&
-        !s.startsWith("<") &&
-        !s.includes("(") &&
-        !s.includes(" ") &&
-        !s.includes("*") &&
-        !s.includes("+") &&
-        !s.includes("?") &&
-        !s.includes("#") &&
-        !s.includes("&"),
+/** Keywords that are a complete value of each type; types without one are left out. */
+export function extractTerminalTypes(types: SpecEntry[]): Map<string, string[]> {
+  const syntaxes = types.flatMap(({ name, syntax }) => (syntax ? [{ name, syntax }] : []));
+  return new Map(
+    [...Map.groupBy(syntaxes, ({ name }) => name)]
+      .map(([name, entries]): [string, string[]] => [
+        name,
+        [...new Set(entries.flatMap(({ syntax }) => standaloneKeywords(syntax)))],
+      ])
+      .filter(([, keywords]) => keywords.length > 0),
+  );
+}
+
+/** Maps each type to the kind it is merged into, from the spec's hierarchy and AGGREGATION_MAP. */
+export function buildAggregation(types: SpecEntry[]): Map<string, string> {
+  const alternatives = (name: string): string[] =>
+    types.flatMap((type) =>
+      type.name === name && type.syntax ? standaloneTypes(type.syntax) : [],
     );
-}
+  const collectMembers = (name: string, visited: Set<string>): Set<string> => {
+    if (visited.has(name)) return visited;
+    visited.add(name);
+    alternatives(name).forEach((alternative) => collectMembers(alternative, visited));
+    return visited;
+  };
 
-export function extractTerminalTypes(types: TypeEntry[]): Map<string, string[]> {
-  const result = new Map<string, string[]>();
-
-  for (const type of types) {
-    if (!type.syntax) continue;
-    const keywords = extractKeywords(type.syntax);
-    if (keywords.length === 0) continue;
-
-    const existing = result.get(type.name);
-    if (existing) {
-      for (const kw of keywords) {
-        if (!existing.includes(kw)) existing.push(kw);
-      }
-    } else {
-      result.set(type.name, keywords);
-    }
+  const entries = [
+    ...HIERARCHY_ROOTS.flatMap((root) =>
+      [...collectMembers(root, new Set())].map((member): [string, string] => [member, root]),
+    ),
+    ...Object.entries(AGGREGATION_MAP),
+  ];
+  const conflicts = [...Map.groupBy(entries, ([type]) => type)].filter(
+    ([, group]) => group.length > 1,
+  );
+  if (conflicts.length > 0) {
+    const details = conflicts.map(
+      ([type, group]) => `${type} (${group.map(([, kind]) => kind).join(", ")})`,
+    );
+    throw new Error(`Types aggregated more than once: ${details.join("; ")}`);
   }
-
-  return result;
+  return new Map(entries);
 }
 
-function aggregateType(terminalType: string): string {
-  return AGGREGATION_MAP[terminalType] ?? terminalType;
+/** Fails on entries the spec data has outgrown, which would otherwise be dropped silently. */
+export function assertAggregationIsUsed(terminalTypes: Map<string, string[]>): void {
+  const unused = Object.keys(AGGREGATION_MAP).filter((type) => !terminalTypes.has(type));
+  if (unused.length > 0) {
+    throw new Error(`AGGREGATION_MAP entries without keywords: ${unused.join(", ")}`);
+  }
 }
 
 export function buildKeywordToTypes(
   terminalTypes: Map<string, string[]>,
+  aggregation: Map<string, string>,
 ): Record<string, string[]> {
   const raw: Record<string, string[]> = {};
 
   for (const [typeName, keywords] of terminalTypes) {
-    const aggregated = aggregateType(typeName);
+    const aggregated = aggregation.get(typeName) ?? typeName;
     for (const kw of keywords) {
       if (raw[kw]) {
         if (!raw[kw].includes(aggregated)) raw[kw].push(aggregated);
