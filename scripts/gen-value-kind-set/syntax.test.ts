@@ -11,6 +11,7 @@ const cases: [name: string, syntax: string, keywords: string[]][] = [
   ["a sequence of optional terms", "a? b?", ["a", "b"]],
   ["required terms in any order", "a && b", []],
   ["an optional term in any order", "[ first | last ]? && baseline", ["baseline"]],
+  ["a group that an optional option makes optional", "[ a? || b ] c", ["c"]],
   ["a group followed by a keyword", "[ shorter | longer ] hue", []],
   ["a multiplier that allows one", "[ <length> | auto ]{1,2}", ["auto"]],
   ["a multiplier that needs two", "[ start | end ]{2}", []],

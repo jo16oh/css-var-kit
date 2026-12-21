@@ -65,8 +65,9 @@ export async function loadKindData(): Promise<KindData> {
   const valueTypes = data.types.filter(({ name }) => valueTypeNames.has(name));
 
   const terminalTypes = extractTerminalTypes(valueTypes);
-  assertAggregationIsUsed(terminalTypes);
-  const keywordMap = buildKeywordToTypes(terminalTypes, buildAggregation(valueTypes));
+  const aggregation = buildAggregation(valueTypes);
+  assertAggregationIsUsed(terminalTypes, aggregation);
+  const keywordMap = buildKeywordToTypes(terminalTypes, aggregation);
   const functionMap = buildFunctionToKinds(data.functions);
   const dimensionUnitMap = buildDimensionUnitToKinds();
   const allKinds = collectAllKinds(keywordMap, functionMap, dimensionUnitMap);

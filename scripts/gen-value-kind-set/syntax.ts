@@ -34,7 +34,9 @@ function isOptional(node: SyntaxNode): boolean {
       return node.min === 0 || isOptional(node.term);
     case "Group":
       if (node.disallowEmpty) return false;
-      return node.combinator === "|" ? node.terms.some(isOptional) : node.terms.every(isOptional);
+      return node.combinator === "|" || node.combinator === "||"
+        ? node.terms.some(isOptional)
+        : node.terms.every(isOptional);
     default:
       return false;
   }

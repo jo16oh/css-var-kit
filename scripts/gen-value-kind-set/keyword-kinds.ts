@@ -131,7 +131,24 @@ export function buildAggregation(types: SpecEntry[]): Map<string, string> {
 }
 
 /** Fails on entries the spec data has outgrown, which would otherwise be dropped silently. */
-export function assertAggregationIsUsed(terminalTypes: Map<string, string[]>): void {
+export function assertAggregationIsUsed(
+  terminalTypes: Map<string, string[]>,
+  aggregation: Map<string, string>,
+): void {
+  const childlessRoots = HIERARCHY_ROOTS.filter(
+    (root) =>
+      ![...aggregation].some(
+        ([type, kind]) =>
+          kind === root &&
+          type !== root &&
+          !Object.hasOwn(AGGREGATION_MAP, type) &&
+          terminalTypes.has(type),
+      ),
+  );
+  if (childlessRoots.length > 0) {
+    throw new Error(`HIERARCHY_ROOTS without subtypes: ${childlessRoots.join(", ")}`);
+  }
+
   const unused = Object.keys(AGGREGATION_MAP).filter((type) => !terminalTypes.has(type));
   if (unused.length > 0) {
     throw new Error(`AGGREGATION_MAP entries without keywords: ${unused.join(", ")}`);
