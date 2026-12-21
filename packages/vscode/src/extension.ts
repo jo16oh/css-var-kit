@@ -3,7 +3,7 @@ import {
   LanguageClient,
   type LanguageClientOptions,
   type ServerOptions,
-} from "vscode-languageclient/node.js";
+} from "vscode-languageclient/node";
 
 import { resolveBinary } from "./binary.js";
 import { buildInitializationOptions } from "./config.js";

@@ -195,6 +195,6 @@ function findSingletonKinds(keywordMap: Record<string, string[]>): Set<string> {
     }
   }
   return new Set(
-    [...kindToKeywords.entries()].filter(([_, kws]) => kws.length === 1).map(([kind]) => kind),
+    [...kindToKeywords.entries()].filter(([, kws]) => kws.length === 1).map(([kind]) => kind),
   );
 }
