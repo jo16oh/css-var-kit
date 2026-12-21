@@ -101,13 +101,15 @@ jobs:
       - run: just test-value-kind-generator
       - run: just check-value-kinds
 
-  actionlint:
+  arbitre:
+    # The `main` ruleset requires a check with this name.
+    name: actionlint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: rhysd/actionlint@914e7df21a07ef503a81201c76d2b11c789d3fca # v1.7.12
+      - uses: jdx/arbitre@89e2bcc95c89e7d4509061a19636c436f808a726 # v3.0.0
 
   zizmor:
     runs-on: ubuntu-latest

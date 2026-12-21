@@ -6,7 +6,7 @@ tombi = "latest"
 just = "latest"
 "cargo:cargo-edit" = "latest"
 pinact = "latest"
-actionlint = "latest"
+arbitre = "latest"
 zizmor = "latest"
 shellcheck = "latest"
 

@@ -22,18 +22,7 @@ id = "oxfmt"
 name = "oxfmt"
 language = "system"
 entry = "pnpm oxfmt"
-types = [
-  "ts",
-  "json",
-  "yaml",
-  "markdown",
-  "vue",
-  "svelte",
-  "astro",
-  "html",
-  "css",
-  "scss"
-]
+types = ["ts", "json", "yaml", "markdown", "vue", "svelte", "astro", "html", "css", "scss"]
 pass_filenames = true
 
 [[repos.hooks]]
@@ -53,11 +42,11 @@ types = ["toml"]
 pass_filenames = true
 
 [[repos.hooks]]
-id = "actionlint"
-name = "actionlint"
+id = "arbitre"
+name = "arbitre"
 language = "system"
-entry = "actionlint"
-files = "^.github/workflows/.*\\.ya?ml$"
+entry = "arbitre"
+files = "^.github/.*\\.ya?ml$"
 pass_filenames = false
 
 [[repos.hooks]]

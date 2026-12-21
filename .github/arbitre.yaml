@@ -1,0 +1,2 @@
+# The rules of actionlint. zizmor covers the security rules that the default profile adds.
+profile: correctness
